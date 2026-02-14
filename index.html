@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>بوابة الوظايف 🇸🇦</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="container">
+<div class="card">
+<h1>🇸🇦 بوابة الوظايف</h1>
+<p>اختَر الوظيفة وقدّم الحين</p>
+<div id="jobs"></div>
+</div>
+</div>
+
+<script type="module">
+import { JOBS } from "./assets/jobs.js";
+const jobsEl = document.getElementById("jobs");
+jobsEl.innerHTML = JOBS.map(j=>`
+<div style="margin-bottom:10px">
+<h3>${j.title}</h3>
+<p>${j.company} - ${j.city}</p>
+<a class="btn" href="apply.html?job=${encodeURIComponent(j.title)}">قدّم الحين</a>
+</div>
+`).join("");
+</script>
+</body>
+</html>
